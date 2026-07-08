@@ -1,0 +1,15 @@
+# ==== Core: simulation training + visualization (pendulum_swingup_sim.py, pendulum_visualize.py) ====
+# Install with: pip3 install --break-system-packages -r requirements.txt
+#
+# Torch: install the CUDA build matching your GPU/driver from https://pytorch.org/get-started/locally/
+# if this generic pip install doesn't pick up CUDA automatically, e.g.:
+#   pip3 install torch --index-url https://download.pytorch.org/whl/cu121
+numpy>=1.24
+torch>=2.1
+matplotlib>=3.7
+
+# ==== Hardware only (pendulum_rl.py, running on the Raspberry Pi 5) ====
+# Not needed on your GPU training machine -- only install these on the Pi.
+smbus2>=0.4          # MPU6050 I2C communication
+pigpio>=1.78         # hardware PWM for the motor driver
+                     # also run: sudo apt install pigpio && sudo systemctl enable pigpiod --now
